@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ctxpack — Give your agent a map, not a haystack</title>
+<meta name="description" content="ctxpack packs a project folder into compact, AI-agent-ready context. A tiny, dependency-free Rust CLI with token budgets, key-file ranking and Markdown/JSON output.">
+<style>
+  :root{
+    --bg:#0b1020; --panel:#131a30; --panel2:#18223f; --text:#eef1ff;
+    --muted:#a9b3d6; --accent:#ffb454; --accent2:#6ee7c8; --line:#263157;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:radial-gradient(1000px 500px at 80% -10%,#1d2a55 0,var(--bg) 55%);
+       color:var(--text);line-height:1.6}
+  a{color:var(--accent2)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:.3px}
+  .logo span{color:var(--accent)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:20px}
+  nav a:hover{color:var(--text)}
+  .hero{padding:56px 0 34px;text-align:center}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;
+         padding:4px 14px;color:var(--accent2);font-size:.85rem;background:rgba(110,231,200,.07)}
+  h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.12;margin:20px 0 14px}
+  h1 .hl{color:var(--accent)}
+  .sub{color:var(--muted);font-size:1.13rem;max-width:700px;margin:0 auto 28px}
+  .buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700}
+  .btn-primary{background:var(--accent);color:#1a1206}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--panel)}
+  .terminal{max-width:760px;margin:40px auto 0;text-align:left;background:#070b18;
+            border:1px solid var(--line);border-radius:14px;overflow:hidden;
+            box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .terminal .bar{background:var(--panel2);padding:9px 14px;color:var(--muted);font-size:.85rem}
+  .terminal pre{margin:0;padding:18px;overflow-x:auto;font-size:.92rem;line-height:1.55}
+  .c-cmd{color:var(--accent2)} .c-dim{color:#7d89b3} .c-hl{color:var(--accent)}
+  section{padding:52px 0 8px}
+  h2{font-size:1.9rem;margin:0 0 8px;text-align:center}
+  .lead{color:var(--muted);text-align:center;max-width:680px;margin:0 auto 30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted);font-size:.97rem}
+  .price{font-size:2rem;font-weight:800;margin:6px 0}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:400}
+  .card ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem}
+  .featured{border-color:var(--accent);position:relative}
+  .featured::before{content:"Most popular";position:absolute;top:-13px;left:20px;
+    background:var(--accent);color:#1a1206;font-size:.75rem;font-weight:800;
+    padding:2px 10px;border-radius:999px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:step}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .step::before{counter-increment:step;content:counter(step);display:inline-flex;
+    width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1a1206;
+    font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+  .step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted);font-size:.96rem}
+  code{background:#070b18;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.92em}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;
+         color:var(--muted);text-align:center;font-size:.94rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">ctx<span>pack</span></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="repo-link" href="#">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="badge">A tiny Rust CLI · no dependencies · one static binary</span>
+    <h1>Give your agent a <span class="hl">map</span>,<br>not a haystack.</h1>
+    <p class="sub">ctxpack packs any project folder into compact, AI-agent-ready
+      context — key files ranked, token size estimated, noise ignored — so your
+      coding agent stops guessing and stops wasting tokens.</p>
+    <div class="buttons">
+      <a class="btn btn-primary download-link" href="#">Download for Linux</a>
+      <a class="btn btn-ghost repo-link" href="#">View on GitHub</a>
+    </div>
+
+    <div class="terminal" aria-label="Example terminal session">
+      <div class="bar">terminal</div>
+      <pre><span class="c-cmd">$ ctxpack ./my-project --budget 8000</span>
+
+<span class="c-hl"># Context pack: my-project</span>
+- Files included: 24
+- Skipped: 3 files, 2 folders <span class="c-dim">(build output, binaries, hidden)</span>
+- Estimated size: ~15,200 tokens
+
+<span class="c-hl">## Token budget: 8000</span>
+These 6 key files fit in the budget (~7,410 tokens):
+- `README.md` (~620 tokens)
+- `Cargo.toml` (~140 tokens)
+- `src/main.rs` (~480 tokens)
+- `src/lib.rs` (~4,900 tokens)
+<span class="c-dim">…</span></pre>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Why developers use ctxpack</h2>
+    <p class="lead">Built for developers and students who work with AI coding
+      agents every day and are tired of the same two failures: too little
+      context, or a folder full of noise.</p>
+    <div class="grid">
+      <div class="card"><h3>🎯 Key files first</h3>
+        <p>README, manifests and entry points are ranked above tests and lock
+           files, so the agent reads what matters first.</p></div>
+      <div class="card"><h3>🪙 Token budgets</h3>
+        <p>Tell ctxpack your budget — <code>--budget 8000</code> — and it picks
+           the most important files that fit. No more paying for noise.</p></div>
+      <div class="card"><h3>🧹 Noise ignored</h3>
+        <p><code>.git</code>, <code>target</code>, <code>node_modules</code>,
+           binaries and hidden files are skipped — and counted, never silently.</p></div>
+      <div class="card"><h3>🧭 Structure extracted</h3>
+        <p>Headings, function/type symbols and TODO/FIXME markers are pulled
+           out, so the agent sees the shape of your code without opening it all.</p></div>
+      <div class="card"><h3>📄 Markdown or JSON</h3>
+        <p>Markdown for agents and humans, JSON for scripts and CI. Commit a
+           <code>CONTEXT.md</code> and every new teammate starts oriented.</p></div>
+      <div class="card"><h3>🦀 One static binary</h3>
+        <p>Pure Rust, standard library only. Statically linked builds for
+           Linux x86_64 and aarch64 — download, run, done. No account, offline.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="lead">Three steps between you and a better first answer from your agent.</p>
+    <div class="steps">
+      <div class="step"><h3>Download</h3>
+        <p>Grab the release binary for your machine (x86_64 or aarch64 Linux)
+           or build from source with <code>cargo build --release</code>.</p></div>
+      <div class="step"><h3>Pack</h3>
+        <p>Run <code>ctxpack . --budget 8000 --output CONTEXT.md</code> in any
+           project folder. It takes milliseconds.</p></div>
+      <div class="step"><h3>Ask</h3>
+        <p>Give the pack to your agent first. It now knows your structure,
+           key files and open TODOs — and asks better questions.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="lead">The core tool is free and open source forever. Paid tiers
+      sell convenience and collaboration around it — never the basics.</p>
+    <div class="grid">
+      <div class="card"><h3>Free</h3><div class="price">€0</div>
+        <p>For individual developers and students.</p>
+        <ul><li>Full CLI, MIT licensed</li><li>Markdown + JSON output</li>
+            <li>Token budgets &amp; key-file ranking</li><li>Community support</li></ul></div>
+      <div class="card featured"><h3>Pro</h3><div class="price">€4<small> / month</small></div>
+        <p>For developers who live in agent workflows.</p>
+        <ul><li>Saved profiles per project</li><li>Watch mode: auto-regenerate on commit</li>
+            <li>Per-agent output presets</li><li>Priority support</li></ul></div>
+      <div class="card"><h3>Team</h3><div class="price">€9<small> / user / month</small></div>
+        <p>For teams onboarding humans and agents.</p>
+        <ul><li>Shared context packs</li><li>CI freshness checks</li>
+            <li>Organisation-wide templates</li><li>Priority support</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>ctxpack</strong> — built with Rust as a university exam project:
+       build a command-line tool, then market it to the world.</p>
+    <p><a class="repo-link" href="#">GitHub repository</a> ·
+       <a class="download-link" href="#">Latest release</a> · MIT License</p>
+  </footer>
+</div>
+
+<script>
+  // When this page is served from GitHub Pages
+  // (https://<user>.github.io/<repo>/), point the GitHub and download
+  // buttons at the matching repository automatically.
+  (function () {
+    var host = window.location.hostname;
+    if (host.endsWith(".github.io")) {
+      var user = host.split(".")[0];
+      var repo = window.location.pathname.split("/").filter(Boolean)[0] || "ctxpack";
+      var repoUrl = "https://github.com/" + user + "/" + repo;
+      document.querySelectorAll(".repo-link").forEach(function (a) { a.href = repoUrl; });
+      document.querySelectorAll(".download-link").forEach(function (a) {
+        a.href = repoUrl + "/releases/latest";
+      });
+    }
+  })();
+</script>
+</body>
+</html>

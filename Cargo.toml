@@ -1,0 +1,20 @@
+[package]
+name = "ctxpack"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Pack a project folder into compact, AI-agent-ready context"
+license = "MIT"
+readme = "README.md"
+keywords = ["cli", "ai-agent", "context", "developer-tools"]
+categories = ["command-line-utilities", "development-tools"]
+
+# ctxpack intentionally uses only the Rust standard library.
+# That keeps the binary small, the build fast, and cross-compilation
+# to a statically linked musl binary (x86_64 + aarch64) reliable.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
